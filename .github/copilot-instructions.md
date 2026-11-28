@@ -6,6 +6,11 @@
 - Do not introduce ahaneiffel.com URLs unless the task explicitly asks for cross-domain work.
 - Read `AGENTS.md`, the relevant sections of `.agent/PLANS.md`, and `.agent/task-ledger.json` before proposing work. Reuse existing audits and do not repeat completed tasks without regression evidence.
 
+## SEO skill workflow
+- For SEO, technical SEO, GEO/AEO, schema, sitemap, content, or backlink tasks, first read `.agents/skills/ahaneiffel-seo/SKILL.md` and the specific referenced sub-skill under `resources/skills/`.
+- Use the bundled scripts under `.agents/skills/ahaneiffel-seo/scripts/` only when the runtime and required dependencies are available; distinguish script failures caused by network/API limits from actual site defects.
+- Use evidence-backed findings and the skill's report/action-plan formats for full audits. Never claim an audit ran unless its commands completed and outputs were inspected.
+
 ## Business-data protection
 - Never change prices, stock, inventory, customer records, orders, payments, contact details, business hours, or production integrations unless the user explicitly authorizes that exact change.
 - Never fabricate prices, offers, availability, ratings, reviews, certifications, manufacturer claims, backlinks, search rankings, traffic, or Search Console metrics.
