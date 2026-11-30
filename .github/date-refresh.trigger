@@ -1,1 +1,1 @@
-Second pass: ensure all HTML pages include dateModified metadata.
+Retry after correcting the date metadata regex.

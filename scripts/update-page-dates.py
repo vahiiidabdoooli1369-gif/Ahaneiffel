@@ -126,7 +126,7 @@ def replace_page_dates(path, iso_date, jalali_date):
     )
     # Ensure every HTML page carries machine-readable modified-date metadata,
     # including pages that previously had no dateModified field.
-    if not re.search(r'<meta\\s+[^>]*(?:property|name)=["\\'](?:article:modified_time|last-modified|dateModified)["\\']', updated, re.I):
+    if not re.search(r"""<meta\s+[^>]*(?:property|name)=["'](?:article:modified_time|last-modified|dateModified)["']""", updated, re.I):
         marker = re.search(r'</head\\s*>', updated, re.I)
         if marker:
             meta = f'<meta name="dateModified" content="{iso_date}">'
