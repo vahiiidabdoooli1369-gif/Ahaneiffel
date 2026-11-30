@@ -199,9 +199,13 @@ def main():
         self_test()
         return
 
+    tehran_today = datetime.now(ZoneInfo("Asia/Tehran")).date()
+
     def date_for_path(path):
-        # Use the page's latest non-automation commit, not today's date or a fixed site date.
-        # Price announcement and publication labels are deliberately not rewritten.
+        # --today is used only for the owner's requested one-time site-wide refresh.
+        if "--today" in sys.argv:
+            return tehran_today
+        # Default runs preserve factual per-page content-change dates.
         return last_substantive_change(path)
 
     changed_files = []

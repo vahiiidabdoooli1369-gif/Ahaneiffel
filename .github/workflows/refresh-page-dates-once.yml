@@ -1,0 +1,35 @@
+name: One-time site-wide page date refresh
+on:
+  push:
+    paths:
+      - '.github/date-refresh.trigger'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ahaneiffel-one-time-date-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate Jalali conversion
+        run: python3 scripts/update-page-dates.py --self-test
+      - name: Refresh every HTML page and sitemap to today's Tehran date
+        run: python3 scripts/update-page-dates.py --today
+      - name: Commit and publish date metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/date-refresh.trigger
+          git add '*.html' '*.xml' .github/date-refresh.trigger
+          if git diff --cached --quiet; then
+            echo "No date metadata needed updating."
+          else
+            git commit -m "chore(seo): refresh all page dates to current Tehran date"
+            git push
+          fi
