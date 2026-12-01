@@ -99,7 +99,7 @@ def page_date_label_pattern():
     """Recognize Persian update labels with joined, half-space, or ordinary spacing."""
     return (
         r'((?:آخرین\s*(?:به[\s‌]*روزرسانی|بروزرسانی|بازبینی)'
-        r'(?:\s+[^<:\\n\d۰-۹]{1,60})?|'
+        r'(?:\s+[^<:\n\d۰-۹]{1,60})?|'
         r'(?:به[\s‌]*روزرسانی|بروزرسانی)\s*(?:صفحه|محتوا|تاریخ)?|'
         r'تاریخ\s*(?:آخرین\s*تغییر|بازبینی|به[\s‌]*روزرسانی)|Updated\s*:?)'
         r'\s*(?:[:：\-–]\s*)?(?:</[^>]+>\s*)?)'
@@ -191,6 +191,14 @@ def self_test():
     )
     if updated_sample != "آخرین به روزرسانی:</strong> ۱۴۰۵/۰۸/۲۸":
         raise AssertionError(f"Persian spaced date label was not updated: {updated_sample}")
+    for sample in (
+        "<p>آخرین بازبینی محتوای این صفحه: ۱۴۰۵/۰۹/۰۹</p>",
+        "<p>آخرین به روزرسانی قیمت ها: ۱۴۰۵/۰۷/۲۴</p>",
+        "<p>آخرین بازبینی و به‌روزرسانی نرخ‌های تأییدشده: ۱۴۰۵/۰۹/۰۹</p>",
+    ):
+        result = re.sub(page_date_label_pattern(), lambda m: m.group(1) + "۱۴۰۵/۰۹/۱۰", sample, flags=re.I)
+        if "۱۴۰۵/۰۹/۱۰" not in result:
+            raise AssertionError(f"Review date label was not updated: {sample}")
     if target_for_url("https://ahaneiffel.top/") != ROOT / "index.html":
         raise AssertionError("Homepage URL did not map to index.html")
     if target_for_url("https://ahaneiffel.top/guides/steel-inspection-center/") != ROOT / "guides/steel-inspection-center/index.html":
