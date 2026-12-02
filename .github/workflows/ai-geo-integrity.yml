@@ -151,7 +151,7 @@ jobs:
                   value = text_only(cell)
                   if number(value):
                       numeric_cells.append(value)
-                      dated = bool(re.search(r'data-price-date="\\d{4}-\\d{2}-\\d{2}"', attrs))
+                      dated = bool(re.search(r'data-price-date="\d{4}-\d{2}-\d{2}"', attrs))
                       historical = 'data-price-status="historical"' in attrs
                       if not dated or not historical:
                           invalid_numeric_cells.append(value)
