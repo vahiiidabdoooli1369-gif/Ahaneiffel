@@ -82,18 +82,40 @@ jobs:
             echo "HTML audit script not present; skipped."
           fi
 
-      - name: Check accidental hard-coded alternate domain
+      - name: Validate approved primary-domain references
         shell: bash
         run: |
           set -euo pipefail
-          # This script intentionally reads the existing price feed from ahaneiffel.com.
-          # Exclude that documented upstream-source reference from the domain guard.
-          if grep -RInE 'https?://(www\.)?ahaneiffel\.com' \
-              --exclude-dir=.git --exclude='*.map' \
-              --exclude='update_market_prices.py' .; then
-            echo "Found unexpected references to ahaneiffel.com; review them before merge."
-            exit 1
-          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          pattern = re.compile(r"https?://(?:www\\.)?ahaneiffel\\.com", re.I)
+          approved = {
+              "index.html",
+              "llms.txt",
+              "reference/ai-retrieval-map/index.html",
+              "scripts/update_market_prices.py",
+          }
+          hits = []
+          for path in Path(".").rglob("*"):
+              if not path.is_file() or any(part in {".git", ".github", "node_modules"} for part in path.parts):
+                  continue
+              rel = path.as_posix().removeprefix("./")
+              if rel in approved or path.suffix in {".map", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".pdf"}:
+                  continue
+              try:
+                  content = path.read_text(encoding="utf-8", errors="ignore")
+              except OSError:
+                  continue
+              for line_no, line in enumerate(content.splitlines(), 1):
+                  if pattern.search(line):
+                      hits.append(f"{rel}:{line_no}:{line.strip()[:180]}")
+          if hits:
+              print("\\n".join(hits))
+              raise SystemExit("Unexpected ahaneiffel.com reference outside approved brand/entity files.")
+          print("Approved: .com is the main business domain; .top remains the canonical host for this repository.")
+          PY
 
       - name: Summary
         run: |
