@@ -151,7 +151,7 @@ jobs:
                   value = text_only(cell)
                   if number(value):
                       numeric_cells.append(value)
-                      dated = 'data-price-date="1405-08-27"' in attrs
+                      dated = bool(re.search(r'data-price-date="\\d{4}-\\d{2}-\\d{2}"', attrs))
                       historical = 'data-price-status="historical"' in attrs
                       if not dated or not historical:
                           invalid_numeric_cells.append(value)
@@ -159,8 +159,10 @@ jobs:
                       raise SystemExit(f"Unlabelled non-numeric quote cell: {value}")
               if invalid_numeric_cells:
                   raise SystemExit(f"{len(invalid_numeric_cells)} numeric quote cell(s) lack an explicit historical date and status")
-              if numeric_cells and "۲۷ آبان ۱۴۰۵" not in text_only(daily.group(1)):
-                  raise SystemExit("Historical numeric quotes are missing a visible 27 Aban 1405 date label")
+              visible_daily = text_only(daily.group(1))
+              for iso_date, jalali_label in (("1405-08-27", "۱۴۰۵/۰۸/۲۷"), ("1405-09-09", "۱۴۰۵/۰۹/۰۹")):
+                  if f'data-price-date="{iso_date}"' in daily.group(1) and jalali_label not in visible_daily:
+                      raise SystemExit(f"Historical quotes for {iso_date} are missing a visible date label")
               for family, row_html in home_rows:
                   quote = re.search(r'<td\b[^>]*class="quote"[^>]*>([\s\S]*?)</td>', row_html, re.I)
                   if not quote or "استعلام" not in text_only(quote.group(1)):
