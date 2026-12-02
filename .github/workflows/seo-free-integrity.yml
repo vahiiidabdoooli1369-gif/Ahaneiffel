@@ -90,7 +90,7 @@ jobs:
           from pathlib import Path
           import re
 
-          pattern = re.compile(r"https?://(?:www\\.)?ahaneiffel\\.com", re.I)
+          pattern = re.compile(r"https?://(?:www\.)?ahaneiffel\.com", re.I)
           approved = {
               "index.html",
               "llms.txt",
@@ -112,7 +112,7 @@ jobs:
                   if pattern.search(line):
                       hits.append(f"{rel}:{line_no}:{line.strip()[:180]}")
           if hits:
-              print("\\n".join(hits))
+              print("\n".join(hits))
               raise SystemExit("Unexpected ahaneiffel.com reference outside approved brand/entity files.")
           print("Approved: .com is the main business domain; .top remains the canonical host for this repository.")
           PY
