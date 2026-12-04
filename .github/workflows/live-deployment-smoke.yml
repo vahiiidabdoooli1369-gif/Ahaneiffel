@@ -195,7 +195,7 @@ jobs:
                       for attrs, cell_html in numeric_quote_cells:
                           value = text_only(cell_html)
                           if digits_only(value):
-                              dated = any(
+                          dated = any(
                               f'data-price-date="{date}"' in attrs
                               for date in ("1405-08-27", "1405-08-30", "1405-09-09")
                           )
