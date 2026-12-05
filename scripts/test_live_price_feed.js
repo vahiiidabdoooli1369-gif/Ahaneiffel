@@ -11,7 +11,7 @@ function jalaliDate(date) {
   return values.year + "/" + values.month.padStart(2, "0") + "/" + values.day.padStart(2, "0");
 }
 
-async function evaluateFeed(publishedDate, updatedAt, price = 122000) {
+async function evaluateFeed(publishedDate, updatedAt, price = 122000, rowDate = publishedDate) {
   const priceCell = { textContent: "", title: "", classList: { add() {}, remove() {} }, setAttribute() {} };
   const status = { textContent: "" };
   const row = {
@@ -27,7 +27,7 @@ async function evaluateFeed(publishedDate, updatedAt, price = 122000) {
   const data = {
     published_date: publishedDate, updated_at_utc: updatedAt, currency: "تومان", unit: "کیلوگرم",
     verified_today: true,
-    rows: [{ raw: ["میلگرد", "میلگرد آجدار"], price, price_date: publishedDate }]
+    rows: [{ raw: ["میلگرد", "میلگرد آجدار"], price, price_date: rowDate }]
   };
   vm.runInNewContext(source, {
     document, fetch: async () => ({ ok: true, json: async () => data }),
@@ -57,9 +57,10 @@ async function evaluateFeed(publishedDate, updatedAt, price = 122000) {
   const missingDate = await evaluateFeed("", now.toISOString());
   assert.equal(missingDate.status, "نیازمند بررسی");
 
-  const oldRowDate = await evaluateFeed(today, now.toISOString());
-  // Feed rows must carry the same current date as the publication date.
-  const mismatchedRow = await evaluateFeed(today, now.toISOString());
+  // A row with an older price date must stay hidden even when the feed itself is current.
+  const mismatchedRow = await evaluateFeed(today, now.toISOString(), 122000, oldDay);
+  assert.equal(mismatchedRow.status, "نیازمند بررسی");
+  assert.equal(mismatchedRow.price, "استعلام قیمت");
   const missingPrice = await evaluateFeed(today, now.toISOString(), null);
   assert.equal(missingPrice.status, "نیازمند بررسی");
   assert.equal(missingPrice.price, "استعلام قیمت");
