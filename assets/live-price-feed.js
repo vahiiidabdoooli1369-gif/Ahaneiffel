@@ -74,7 +74,9 @@
 
       const priceCell = row.querySelector(".quote");
       const hasPrice = Number.isFinite(Number(item.price)) && Number(item.price) > 0;
-      const showNumericPrice = isFresh && hasPrice;
+      const rowDate = normalizeDate(item.price_date || data.published_date);
+      const rowIsCurrent = rowDate === publishedDate;
+      const showNumericPrice = isFresh && rowIsCurrent && hasPrice;
       if (priceCell) {
         const unit = item.unit || data.unit || "واحد نامشخص";
         priceCell.textContent = showNumericPrice ? (format(item.price) + " تومان/" + unit) : "استعلام قیمت";
