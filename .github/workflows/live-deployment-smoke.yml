@@ -195,13 +195,13 @@ jobs:
                       for attrs, cell_html in numeric_quote_cells:
                           value = text_only(cell_html)
                           if digits_only(value):
-                          dated = any(
-                              f'data-price-date="{date}"' in attrs
-                              for date in ("1405-08-27", "1405-08-30", "1405-09-09")
-                          )
-                          historical = 'data-price-status="historical"' in attrs
-                          if not dated or not historical:
-                              errors.append(f"Historical numeric quote is missing its explicit date/status: {value}")
+                              dated = any(
+                                  f'data-price-date="{date}"' in attrs
+                                  for date in ("1405-08-27", "1405-08-30", "1405-09-09")
+                              )
+                              historical = 'data-price-status="historical"' in attrs
+                              if not dated or not historical:
+                                  errors.append(f"Historical numeric quote is missing its explicit date/status: {value}")
 
                       for family, row_html in re.findall(r'<tr\b[^>]*data-price-family="([^"]+)"[^>]*>([\s\S]*?)</tr>', home, re.I):
                           quote = re.search(r'<td\b[^>]*class="quote"[^>]*>([\s\S]*?)</td>', row_html, re.I)
