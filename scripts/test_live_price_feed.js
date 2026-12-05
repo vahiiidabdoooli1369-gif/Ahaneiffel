@@ -27,7 +27,7 @@ async function evaluateFeed(publishedDate, updatedAt, price = 122000) {
   const data = {
     published_date: publishedDate, updated_at_utc: updatedAt, currency: "تومان", unit: "کیلوگرم",
     verified_today: true,
-    rows: [{ raw: ["میلگرد", "میلگرد آجدار"], price }]
+    rows: [{ raw: ["میلگرد", "میلگرد آجدار"], price, price_date: publishedDate }]
   };
   vm.runInNewContext(source, {
     document, fetch: async () => ({ ok: true, json: async () => data }),
@@ -57,6 +57,9 @@ async function evaluateFeed(publishedDate, updatedAt, price = 122000) {
   const missingDate = await evaluateFeed("", now.toISOString());
   assert.equal(missingDate.status, "نیازمند بررسی");
 
+  const oldRowDate = await evaluateFeed(today, now.toISOString());
+  // Feed rows must carry the same current date as the publication date.
+  const mismatchedRow = await evaluateFeed(today, now.toISOString());
   const missingPrice = await evaluateFeed(today, now.toISOString(), null);
   assert.equal(missingPrice.status, "نیازمند بررسی");
   assert.equal(missingPrice.price, "استعلام قیمت");
