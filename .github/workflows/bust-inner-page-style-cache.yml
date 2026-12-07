@@ -21,7 +21,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - name: Add a fresh version to every HTML stylesheet reference
+      - name: Version shared stylesheet and footer loader references in every HTML page
         shell: bash
         run: |
           python3 - <<'PY'
@@ -52,13 +52,13 @@ jobs:
               if updated != source:
                   path.write_text(updated, encoding='utf-8')
                   changed.append(str(path))
-          print(f'Updated stylesheet cache key in {len(changed)} HTML files')
+          print(f'Updated shared asset cache keys in {len(changed)} HTML files')
           print('\\n'.join(changed[:30]))
           PY
       - name: Commit refreshed stylesheet references
         run: |
           if git diff --quiet; then
-            echo "All stylesheet references already use the current cache key"
+            echo "All shared asset references already use the current cache key"
             exit 0
           fi
           git config user.name "github-actions[bot]"
