@@ -5,13 +5,13 @@
     "local_markets": "https://www.tgju.org/local-markets",
     "metals": "https://www.tgju.org/basemetal"
   },
-  "updated_at_utc": "2026-12-06T18:58:46.723949+00:00",
+  "updated_at_utc": "2026-12-07T01:00:11.591782+00:00",
   "disclaimer": "قیمت‌ها از جداول عمومی TGJU گردآوری شده‌اند و ممکن است با تأخیر باشند. نرخ‌های داخلی ریالی به تومان تبدیل شده‌اند؛ برخی دارایی‌های جهانی با واحد دلار نمایش داده می‌شوند. این داده‌ها قیمت قطعی فروش آهن‌آلات نیستند.",
   "items": [
     {
       "id": "usd_irr",
       "name": "دلار آزاد",
-      "value": 293380,
+      "value": 292500,
       "unit": "تومان"
     },
     {
@@ -89,7 +89,7 @@
     {
       "id": "gold_mithqal",
       "name": "مثقال طلا",
-      "value": 113055000,
+      "value": 113047000,
       "unit": "تومان"
     },
     {
@@ -125,79 +125,79 @@
     {
       "id": "tether",
       "name": "تتر",
-      "value": 301421,
+      "value": 300492,
       "unit": "تومان"
     },
     {
       "id": "gold_ounce",
       "name": "انس طلا",
-      "value": 3797.0,
+      "value": 3814.68,
       "unit": "دلار / اونس"
     },
     {
       "id": "silver_ounce",
       "name": "انس نقره",
-      "value": 46.23,
+      "value": 47.09,
       "unit": "دلار / اونس"
     },
     {
       "id": "platinum",
       "name": "انس پلاتین",
-      "value": 1349.6,
+      "value": 1373.7,
       "unit": "دلار / اونس"
     },
     {
       "id": "palladium",
       "name": "انس پالادیوم",
-      "value": 967.0,
+      "value": 983.0,
       "unit": "دلار / اونس"
     },
     {
       "id": "bitcoin",
       "name": "بیت کوین",
-      "value": 4614.275,
+      "value": 4662.851,
       "unit": "تومان"
     },
     {
       "id": "ethereum",
       "name": "اتریوم",
-      "value": 434457190.0,
+      "value": 432548720.0,
       "unit": "تومان"
     },
     {
       "id": "ripple",
       "name": "ریپل",
-      "value": 231950.0,
+      "value": 232680.0,
       "unit": "تومان"
     },
     {
       "id": "bnb",
       "name": "بایننس کوین",
-      "value": 137834550.0,
+      "value": 138223990.0,
       "unit": "تومان"
     },
     {
       "id": "tron",
       "name": "ترون",
-      "value": 79180.0,
+      "value": 79210.0,
       "unit": "تومان"
     },
     {
       "id": "stellar",
       "name": "استلار",
-      "value": 35740.0,
+      "value": 35760.0,
       "unit": "تومان"
     },
     {
       "id": "bitcoin_cash",
       "name": "بیت کوین کش",
-      "value": 53336850.0,
+      "value": 54303360.0,
       "unit": "تومان"
     },
     {
       "id": "aluminum",
       "name": "آلومینیوم",
-      "value": 2851.1001,
+      "value": 2851.1,
       "unit": "دلار / تن"
     },
     {
