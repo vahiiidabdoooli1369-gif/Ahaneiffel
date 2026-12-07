@@ -1,16 +1,20 @@
 (()=>{if(window.__AHANEIFFEL_SITE_FOOTER__)return;window.__AHANEIFFEL_SITE_FOOTER__=true;
+/* Ensure every page using the shared footer receives the current, cache-busted design system. */
+let aeStyle=document.querySelector('link[rel="stylesheet"][href*="style.css"]');
+if(!aeStyle){aeStyle=document.createElement("link");aeStyle.rel="stylesheet";document.head.appendChild(aeStyle);}
+aeStyle.href="/style.css?v=20261207-design1";
 const footer=document.createElement('footer');footer.className='ae-site-footer';footer.setAttribute('aria-label','پاورقی و پیوندهای اصلی آهن ایفل');
 footer.innerHTML=`
 <style>
-.ae-site-footer{direction:rtl;clear:both;margin-top:48px;background:#081f36;color:#e8f1fa;font-family:inherit;border-top:4px solid #c79a45}
+.ae-site-footer{direction:rtl;clear:both;margin-top:48px;background:#081f36;color:#e8f1fa;font-family:inherit;border-top:4px solid #ff851b}
 .ae-site-footer *{box-sizing:border-box}.ae-footer-inner{max-width:1200px;margin:auto;padding:38px 18px 20px}
 .ae-footer-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:28px}
 .ae-site-footer h2,.ae-site-footer h3{color:#fff;margin:0 0 14px;font-size:17px;line-height:1.8}
-.ae-site-footer h2{font-size:23px}.ae-site-footer p{color:#c3d2e0;line-height:2;margin:0 0 12px;font-size:14px}.ae-site-footer .ae-price-disclaimer{margin-top:12px;padding:10px 12px;border-right:3px solid #c79a45;background:#ffffff0d;border-radius:8px;color:#f1dfb8;font-size:13px}
+.ae-site-footer h2{font-size:23px}.ae-site-footer p{color:#c3d2e0;line-height:2;margin:0 0 12px;font-size:14px}.ae-site-footer .ae-price-disclaimer{margin-top:12px;padding:10px 12px;border-right:3px solid #ff851b;background:#ffffff0d;border-radius:8px;color:#ffe2c8;font-size:13px}
 .ae-site-footer ul{list-style:none;margin:0;padding:0}.ae-site-footer li{margin:0 0 9px}
 .ae-site-footer a{color:#d7e5f3;text-decoration:none;line-height:1.9;font-size:14px}
-.ae-site-footer a:hover,.ae-site-footer a:focus-visible{color:#f3cb78;text-decoration:underline}
-.ae-footer-call{display:inline-flex!important;align-items:center;justify-content:center;margin-top:7px;padding:9px 15px;border-radius:9px;background:#c79a45;color:#081f36!important;font-weight:800}
+.ae-site-footer a:hover,.ae-site-footer a:focus-visible{color:#ffc18f;text-decoration:underline}
+.ae-footer-call{display:inline-flex!important;align-items:center;justify-content:center;margin-top:7px;padding:9px 15px;border-radius:9px;background:#ff851b;color:#081f36!important;font-weight:800}
 .ae-footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1px solid #ffffff24;color:#b6c7d7;font-size:12px;line-height:1.9}
 .ae-footer-bottom a{font-size:12px}.ae-footer-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ae-footer-badges span{font-size:12px;border:1px solid #ffffff2b;border-radius:999px;padding:5px 9px;color:#d4e2ee}
 @media(max-width:800px){.ae-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
