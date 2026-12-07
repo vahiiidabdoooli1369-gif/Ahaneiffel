@@ -3,6 +3,8 @@
 let aeStyle=document.querySelector('link[rel="stylesheet"][href*="style.css"]');
 if(!aeStyle){aeStyle=document.createElement("link");aeStyle.rel="stylesheet";document.head.appendChild(aeStyle);}
 aeStyle.href="/style.css?v=20261207-design1";
+/* Place the shared rules after page-level styles so the design stays consistent. */
+document.head.appendChild(aeStyle);
 const footer=document.createElement('footer');footer.className='ae-site-footer';footer.setAttribute('aria-label','پاورقی و پیوندهای اصلی آهن ایفل');
 footer.innerHTML=`
 <style>
