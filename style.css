@@ -1781,3 +1781,53 @@ body .cards>article a{color:#a94f05;font-weight:850}
  body .cards,.tools-grid{grid-template-columns:1fr}
  .phone{width:100%}
 }
+
+
+/* Homepage merchandising, product galleries, and SEO navigation modules */
+.home-page .brand-story-card,.home-page .price-table-card,.home-page .tehran-card{
+ background:#fff;border:1px solid #dfe7ec;border-radius:14px;
+ box-shadow:0 5px 18px rgba(16,43,70,.05);padding:18px
+}
+.home-page .brand-proof-note,.price-data-note,.price-update-date{
+ background:#fff7ef;border:1px solid #ffd9b9;border-radius:10px;
+ color:#78400f;padding:10px 14px;font-size:13px
+}
+.home-page .table-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.home-page .table-head h2{margin:0;color:#17466b}
+.home-page .table-head a,.home-page .section-title>a{color:#a94f05;font-weight:850}
+.home-page .tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-page .tool-grid a{
+ display:flex;align-items:center;justify-content:center;min-height:72px;
+ text-align:center;padding:14px;background:#fff;border:1px solid #dfe7ec;
+ border-radius:12px;color:#17466b;font-weight:850;box-shadow:0 4px 14px rgba(16,43,70,.04)
+}
+.home-page .tool-grid a:hover{background:#fff4eb;border-color:#ffb16d;color:#a94f05;transform:translateY(-2px)}
+.home-page .price-table-card .price-table{width:100%;border-collapse:collapse}
+.home-page .price-table-card .price-table caption{caption-side:bottom;text-align:right;color:#718395;font-size:12px;padding:10px}
+.home-page .price-table-card .price-table th{background:#17466b;color:#fff}
+.home-page .price-table-card .price-table td,.home-page .price-table-card .price-table th{padding:11px 12px;border-bottom:1px solid #e7edf1;text-align:right}
+.home-page .price-table-card .price-table tr:nth-child(even) td{background:#f7f9fa}
+.home-page .two-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body :is(.seo-context-cluster,.ae-core-next-path,.ae-search-hub,.seo-comparison-links){
+ background:#fff;border:1px solid #dfe7ec;border-radius:14px;
+ padding:clamp(16px,3vw,24px);margin-block:20px;box-shadow:0 5px 18px rgba(16,43,70,.045)
+}
+body :is(.seo-context-cluster,.ae-core-next-path,.ae-search-hub,.seo-comparison-links) h2,
+body :is(.seo-context-cluster,.ae-core-next-path,.ae-search-hub,.seo-comparison-links) h3{color:#17466b}
+body .lead{font-size:clamp(15px,1.6vw,17px);line-height:2;color:#40596e;max-width:900px}
+body .price-update-date{display:inline-block;margin-top:12px}
+.ae-angle-gallery{margin-block:24px;padding:clamp(15px,3vw,22px);background:#fff;border:1px solid #dfe7ec;border-radius:14px;box-shadow:0 5px 18px rgba(16,43,70,.045)}
+.ae-angle-gallery>h2{margin-top:0}
+.ae-angle-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ae-angle-gallery-card{min-width:0;margin:0;background:#f7f9fa;border:1px solid #e3e9ee;border-radius:12px;padding:8px;overflow:hidden}
+.ae-angle-gallery-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.ae-angle-gallery-card figcaption{font-size:12px;color:#63788b;padding:7px 3px 2px}
+@media(max-width:900px){
+ .home-page .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ae-angle-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .home-page .two-cols{grid-template-columns:1fr}
+ .ae-angle-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-page .table-head{align-items:flex-start}
+}
