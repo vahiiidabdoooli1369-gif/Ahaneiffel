@@ -201,3 +201,16 @@ Keep plans factual and update them as discoveries change the approach. Do not in
 - Kept timestamp-only fallback only when Intl Persian-calendar support itself is unavailable.
 - Added a regression test for a recent timestamp with a missing publication date.
 - No price data is edited; the display stays visible and is labelled for review.
+
+
+## Current execution: complete visual and responsive design refresh
+
+- **Objective:** Make the shared Ahaneiffel interface visually coherent, polished, easy to scan, and comfortable to use across mobile, tablet, and desktop.
+- **Current state:** Repository tree contains 572 HTML pages and one shared root stylesheet (style.css, approximately 104 KB). Representative homepage, product hub, guide hub, local landing page, and price page use the shared stylesheet. Many pages contain unique markup and inline styles, so a shared design-system override is the safest first layer; page-specific exceptions still require validation.
+- **Constraints:** Work only on ahaneiffel.top. Preserve Persian RTL content, existing URLs/canonicals, product and price data, SEO metadata, working functionality, and all existing page content. Do not invent claims or change prices.
+- **Files/components in scope:** style.css and this plan; representative page families include homepage, price tables, product hubs, guides, local landing pages, tools, and the 404 page.
+- **Implementation steps:** Establish a consistent navy/orange/white visual language; improve hierarchy, spacing, cards, buttons, navigation, tables, forms, reading width, focus states, reduced-motion behavior, and mobile breakpoints; inspect page-family exceptions; validate CSS and representative layouts before opening a review PR.
+- **Validation:** Shared stylesheet updated on the review branch. Structural CSS checks and representative page-family checks remain pending.
+- **Risks:** Some HTML files may use custom inline styles or omit the shared stylesheet; shared CSS cannot guarantee identical visual results on every page without a crawl and visual review. Browser/CDN cache may delay the appearance of changes.
+- **Rollback:** Revert the stylesheet commit on the review branch; page content and price data remain untouched.
+- **Completion status:** Shared design-system layer implemented; full-page visual QA and exception fixes remain in progress. Do not describe the full-site redesign as complete until all page families have been checked.
