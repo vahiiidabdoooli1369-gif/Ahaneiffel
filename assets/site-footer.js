@@ -27,4 +27,23 @@ footer.innerHTML=`
 </div><div class="ae-footer-bottom"><span>© <span id="ae-footer-year"></span> آهن ایفل | تمامی حقوق محفوظ است.</span><span>قیمت‌ها و موجودی نهایی هنگام ثبت سفارش تأیید می‌شوند.</span><a href="/">بازگشت به صفحه اصلی</a></div></div>`;
 const main=document.querySelector('main');if(main&&main.parentNode)main.insertAdjacentElement('afterend',footer);else document.body.appendChild(footer);
 const y=footer.querySelector('#ae-footer-year');if(y)y.textContent=String(new Date().getFullYear());
+
+/* Site-wide page date refresh: 2026-12-14 / 1405-09-24 */
+(()=> {
+ const iso='2026-12-14', fa='۱۴۰۵/۰۹/۲۴';
+ let meta=document.querySelector('meta[name="dateModified"]');
+ if(!meta){meta=document.createElement('meta');meta.setAttribute('name','dateModified');document.head.appendChild(meta);}
+ meta.setAttribute('content',iso);
+ const walk=o=>{let found=false;if(Array.isArray(o)){o.forEach(x=>{if(x&&typeof x==='object')found=walk(x)||found;});return found;}
+ if(o&&typeof o==='object'){if(Object.prototype.hasOwnProperty.call(o,'dateModified')){o.dateModified=iso;found=true;}
+ Object.keys(o).forEach(k=>{if(o[k]&&typeof o[k]==='object')found=walk(o[k])||found;});}return found;};
+ let schemaFound=false;
+ document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{try{const data=JSON.parse(s.textContent);if(walk(data)){s.textContent=JSON.stringify(data);schemaFound=true;}}catch(e){}});
+ if(!schemaFound){const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebPage','url':document.querySelector('link[rel="canonical"]')?.href||location.href,'dateModified':iso});document.head.appendChild(s);}
+ const visible=document.querySelectorAll('.ae-page-review-date,.price-update-date,[data-last-updated]');
+ if(visible.length){visible.forEach(el=>{if(el.classList.contains('ae-page-review-date'))el.textContent='آخرین بازبینی محتوای این صفحه: '+fa;
+ else {let node=[...el.childNodes].find(n=>n.nodeType===3);if(node)node.textContent=' '+fa+' · ';else el.appendChild(document.createTextNode(' '+fa));}});}
+ else {const main=document.querySelector('main');if(main){const p=document.createElement('p');p.className='ae-page-review-date';p.textContent='تاریخ آخرین به‌روزرسانی صفحه: '+fa;p.style.cssText='font-size:13px;color:#62758a;margin:8px 0 16px;text-align:right';main.insertBefore(p,main.firstChild);}}
+})();
+
 })();
