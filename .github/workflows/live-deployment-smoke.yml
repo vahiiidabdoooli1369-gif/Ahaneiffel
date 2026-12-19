@@ -195,10 +195,7 @@ jobs:
                       for attrs, cell_html in numeric_quote_cells:
                           value = text_only(cell_html)
                           if digits_only(value):
-                              dated = any(
-                                  f'data-price-date="{date}"' in attrs
-                                  for date in ("1405-08-27", "1405-08-30", "1405-09-09")
-                              )
+                              dated = bool(re.search(r'data-price-date="\d{4}-\d{2}-\d{2}"', attrs))
                               historical = 'data-price-status="historical"' in attrs
                               if not dated or not historical:
                                   errors.append(f"Historical numeric quote is missing its explicit date/status: {value}")
