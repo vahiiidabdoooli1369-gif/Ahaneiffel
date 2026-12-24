@@ -1,1 +1,0 @@
-Requested site-wide date refresh: Tehran date 2026-12-24 (Jalali 1405/10/03). The existing workflow computes the actual Tehran date at run time and updates HTML dateModified/display labels and sitemap lastmod only; no commercial data is changed.
