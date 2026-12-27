@@ -16,6 +16,13 @@ class PriceDisplayTests(unittest.TestCase):
         self.assertEqual(parser.cells[0]["status"], "historical")
         self.assertEqual(parser.cells[0]["date"], "1405-08-27")
 
+    def test_void_elements_do_not_swallow_following_quote_cells(self):
+        parser = MODULE.QuoteParser()
+        parser.feed('<td class="quote" data-price-date="1405-09-25" data-price-status="historical">۱۱۸٬۰۰۰<br>تومان</td><td class="quote" data-price-date="1405-09-26" data-price-status="historical">۱۱۹٬۰۰۰ تومان</td>')
+        self.assertEqual(len(parser.cells), 2)
+        self.assertEqual(parser.cells[0]["status"], "historical")
+        self.assertEqual(parser.cells[1]["date"], "1405-09-26")
+
     def test_unlabelled_numeric_price_is_flagged(self):
         parser = MODULE.QuoteParser()
         parser.feed('<td class="quote">۱۱۶٬۰۰۰ تومان</td>')
