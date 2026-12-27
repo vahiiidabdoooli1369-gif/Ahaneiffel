@@ -11,11 +11,11 @@ function jalaliDate(date) {
   return values.year + "/" + values.month.padStart(2, "0") + "/" + values.day.padStart(2, "0");
 }
 
-async function evaluateFeed(publishedDate, updatedAt, price = 122000, rowDate = publishedDate) {
+async function evaluateFeed(publishedDate, updatedAt, price = 122000, rowDate = publishedDate, rowVerifiedToday = false, family = "میلگرد") {
   const priceCell = { textContent: "", title: "", classList: { add() {}, remove() {} }, setAttribute() {} };
   const status = { textContent: "" };
   const row = {
-    getAttribute(name) { return name === "data-price-family" ? "میلگرد" : ""; },
+    getAttribute(name) { return name === "data-price-family" ? family : ""; },
     querySelector(selector) { return selector === ".quote" ? priceCell : status; }
   };
   const anchor = { meta: null, prepend(element) { this.meta = element; } };
@@ -27,7 +27,7 @@ async function evaluateFeed(publishedDate, updatedAt, price = 122000, rowDate = 
   const data = {
     published_date: publishedDate, updated_at_utc: updatedAt, currency: "تومان", unit: "کیلوگرم",
     verified_today: true,
-    rows: [{ raw: ["میلگرد", "میلگرد آجدار"], price, price_date: rowDate }]
+    rows: [{ raw: [family, family === "میلگرد" ? "میلگرد آجدار" : family], price, price_date: rowDate, verified_today: rowVerifiedToday }]
   };
   vm.runInNewContext(source, {
     document, fetch: async () => ({ ok: true, json: async () => data }),
@@ -64,5 +64,11 @@ async function evaluateFeed(publishedDate, updatedAt, price = 122000, rowDate = 
   const missingPrice = await evaluateFeed(today, now.toISOString(), null);
   assert.equal(missingPrice.status, "نیازمند بررسی");
   assert.equal(missingPrice.price, "استعلام قیمت");
-  console.log("Price-feed freshness tests passed: same-day, previous-day, stale timestamp, and missing publication date.");
+
+  // A separately verified product family can be displayed while the overall feed remains historical.
+  const profileOnly = await evaluateFeed(oldDay, now.toISOString(), 184000, today, true, "پروفیل");
+  assert.match(profileOnly.status, /نرخ پایه/);
+  assert.match(profileOnly.price, /۱۸۴|184/);
+  assert.match(profileOnly.meta, /نرخ برخی گروه‌ها جداگانه تأیید شده/);
+  console.log("Price-feed freshness tests passed: same-day, previous-day, stale timestamp, missing publication date, and independently verified product-family rows.");
 })().catch(error => { console.error(error); process.exitCode = 1; });
