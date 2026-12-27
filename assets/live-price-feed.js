@@ -60,7 +60,14 @@
     meta.textContent = data.published_date
       ? "تاریخ اعلام قیمت: " + data.published_date + " | واحدها مطابق هر ردیف | مبالغ به " + (data.currency || "تومان")
       : "آخرین دریافت قیمت: " + (Number.isFinite(updatedAt) ? new Date(updatedAt).toLocaleString("fa-IR") : "زمان نامشخص");
-    if (!isFresh) meta.textContent += " — قیمت‌ها نیازمند بررسی هستند";
+    if (!isFresh) {
+      const hasIndividuallyVerifiedRows = data.rows.some(item =>
+        item.verified_today === true && !!todayDate && normalizeDate(item.price_date) === todayDate
+      );
+      meta.textContent += hasIndividuallyVerifiedRows
+        ? " — نرخ برخی گروه‌ها جداگانه تأیید شده؛ سایر نرخ‌ها نیازمند بررسی هستند"
+        : " — قیمت‌ها نیازمند بررسی هستند";
+    }
 
     const anchor = document.querySelector(".price-table-card, .price-section, .section, .hero");
     if (anchor) anchor.prepend(meta);
@@ -76,7 +83,9 @@
       const hasPrice = Number.isFinite(Number(item.price)) && Number(item.price) > 0;
       const rowDate = normalizeDate(item.price_date || data.published_date);
       const rowIsCurrent = rowDate === publishedDate;
-      const showNumericPrice = isFresh && rowIsCurrent && hasPrice;
+      const rowVerifiedToday = item.verified_today === true && !!todayDate && rowDate === todayDate &&
+        Number.isFinite(updatedAt) && age >= 0 && age <= STALE_MS;
+      const showNumericPrice = hasPrice && (rowVerifiedToday || (isFresh && rowIsCurrent));
       if (priceCell) {
         const unit = item.unit || data.unit || "واحد نامشخص";
         priceCell.textContent = showNumericPrice ? (format(item.price) + " تومان/" + unit) : "استعلام قیمت";
