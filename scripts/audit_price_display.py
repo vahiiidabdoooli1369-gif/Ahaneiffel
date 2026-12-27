@@ -13,6 +13,8 @@ DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "012345678901
 DATE_RE = re.compile(r"^\d{4}[-/]\d{1,2}[-/]\d{1,2}$")
 NUMBER_RE = re.compile(r"\d[\d,٬]*(?:\.\d+)?")
 
+VOID_ELEMENTS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
 class QuoteParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -26,7 +28,9 @@ class QuoteParser(HTMLParser):
         if self.active is None and tag.lower() in {"td", "th", "span", "strong"} and "quote" in classes:
             self.active = {"tag": tag.lower(), "date": attrs.get("data-price-date"), "status": attrs.get("data-price-status"), "source": attrs.get("data-price-source"), "verified": attrs.get("data-price-verified"), "text": ""}
             self.depth = 1
-        elif self.active is not None:
+        elif self.active is not None and tag.lower() not in VOID_ELEMENTS:
+            # HTML void elements (e.g. <br>, <img>) have no closing tag.
+            # Counting them as nested nodes would swallow later quote cells.
             self.depth += 1
 
     def handle_endtag(self, tag):
