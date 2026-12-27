@@ -145,9 +145,10 @@ jobs:
 
           if feed.get("verified_today") is not True:
               numeric_quote_cells = re.findall(r'<td\b([^>]*class="quote"[^>]*)>([\s\S]*?)</td>', daily.group(1), re.I)
-              profile_item = next((x for x in feed.get("rows", []) if "پروفیل" in x.get("raw", [])), None)
-              profile_date = str(profile_item.get("price_date", "")).translate(digits).replace("/", "-") if profile_item else ""
-              profile_price = str(profile_item.get("price", "")) if profile_item else ""
+              verified_items = [
+                  x for x in feed.get("rows", [])
+                  if x.get("verified_today") is True and x.get("price_date")
+              ]
               numeric_cells = []
               verified_cells = []
               invalid_numeric_cells = []
@@ -161,11 +162,11 @@ jobs:
                           'data-price-status="verified"' in attrs
                           and 'data-price-verified="true"' in attrs
                           and 'data-price-source=' in attrs
-                          and profile_item is not None
-                          and profile_item.get("verified_today") is True
-                          and bool(profile_date)
-                          and f'data-price-date="{profile_date}"' in attrs
-                          and number(value) == profile_price
+                          and any(
+                              f'data-price-date="{str(item.get("price_date", "")).translate(digits).replace("/", "-")}"' in attrs
+                              and number(value) == str(item.get("price", ""))
+                              for item in verified_items
+                          )
                       )
                       if row_verified:
                           verified_cells.append(value)
