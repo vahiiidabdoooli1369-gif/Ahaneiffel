@@ -119,6 +119,9 @@ def main():
     print(f"Price display findings: {report['finding_count']}")
     for key, value in report["issue_counts"].items():
         print(f"{key}: {value}")
+    for page in report["pages"]:
+        for finding in page["findings"]:
+            print("PRICE | {} | cell={} | text={} | date={} | status={} | issues={}".format(page["path"], finding["cell_index"], finding["text"], finding["date"], finding["status"], ",".join(finding["issues"])))
     print(f"JSON report: {out}")
     return 1 if report["finding_count"] else 0
 
