@@ -177,8 +177,8 @@ jobs:
                       errors.append("price feed contains no product rows")
 
                   if feed.get("verified_today") is not True:
-                      # Dated 27 Aban quotes may remain visible as historical references;
-                      # they must never be mistaken for a verified price on the current day.
+                      # Dated historical prices remain visible, while a separately confirmed family
+                      # may display its own current rate without declaring the entire feed fresh.
                       daily_html = daily.group(1) if daily else ""
                       daily_text = text_only(daily_html)
                       for item in feed_rows:
@@ -187,6 +187,9 @@ jobs:
                           if not any(alias and alias in daily_text for alias in aliases):
                               errors.append(f"/prices/ is missing price family: {family}")
 
+                      profile_item = next((x for x in feed_rows if "پروفیل" in x.get("raw", [])), None)
+                      profile_date = str(profile_item.get("price_date", "")).translate(DIGITS).replace("/", "-") if profile_item else ""
+                      profile_price = digits_only(profile_item.get("price", "")) if profile_item else ""
                       numeric_quote_cells = re.findall(
                           r'<td\b([^>]*class="quote"[^>]*)>([\s\S]*?)</td>',
                           daily_html,
@@ -197,8 +200,18 @@ jobs:
                           if digits_only(value):
                               dated = bool(re.search(r'data-price-date="\d{4}-\d{2}-\d{2}"', attrs))
                               historical = 'data-price-status="historical"' in attrs
-                              if not dated or not historical:
-                                  errors.append(f"Historical numeric quote is missing its explicit date/status: {value}")
+                              row_verified = (
+                                  'data-price-status="verified"' in attrs
+                                  and 'data-price-verified="true"' in attrs
+                                  and 'data-price-source=' in attrs
+                                  and profile_item is not None
+                                  and profile_item.get("verified_today") is True
+                                  and bool(profile_date)
+                                  and f'data-price-date="{profile_date}"' in attrs
+                                  and digits_only(value) == profile_price
+                              )
+                              if not row_verified and (not dated or not historical):
+                                  errors.append(f"Numeric quote is missing a valid historical or independently verified date/status: {value}")
 
                       for family, row_html in re.findall(r'<tr\b[^>]*data-price-family="([^"]+)"[^>]*>([\s\S]*?)</tr>', home, re.I):
                           quote = re.search(r'<td\b[^>]*class="quote"[^>]*>([\s\S]*?)</td>', row_html, re.I)
