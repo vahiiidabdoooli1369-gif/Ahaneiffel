@@ -214,8 +214,16 @@ jobs:
                                   and 'data-price-source=' in attrs
                                   and (row_date, digits_only(value)) in verified_pairs
                               )
-                              if not row_verified and (not dated or not historical):
-                                  errors.append(f"Numeric quote is missing a valid historical or independently verified date/status: {value}")
+                              feed_date = str(feed.get("published_date", "")).translate(DIGITS).replace("/", "-")
+                              carry_forward = (
+                                  feed.get("source_type") == "manual-user-provided-carry-forward"
+                                  and row_date == feed_date
+                                  and 'data-price-status="carry-forward"' in attrs
+                                  and 'data-price-verified="false"' in attrs
+                                  and 'data-price-source=' in attrs
+                              )
+                              if not row_verified and not historical and not carry_forward:
+                                  errors.append(f"Numeric quote is missing a valid historical, carry-forward, or independently verified date/status: {value}")
 
                       # Match each displayed rebar factory to its own independently verified feed row.
                       expected_rebar = {
@@ -248,10 +256,23 @@ jobs:
                           r'نرخ کارخانه‌های میلگرد[\s\S]*?<table[^>]*>([\s\S]*?)</table>',
                           "/prices/rebar/",
                       )
+                      carry_forward_today = (
+                          feed.get("source_type") == "manual-user-provided-carry-forward"
+                          and bool(feed.get("published_date"))
+                          and feed.get("published_date") in home
+                      )
                       for family, row_html in re.findall(r'<tr\b[^>]*data-price-family="([^"]+)"[^>]*>([\s\S]*?)</tr>', home, re.I):
                           quote = re.search(r'<td\b[^>]*class="quote"[^>]*>([\s\S]*?)</td>', row_html, re.I)
-                          if not quote or "استعلام" not in text_only(quote.group(1)):
-                              errors.append(f"homepage exposes an unverified price or has no inquiry status for {family}")
+                          actual = digits_only(text_only(quote.group(1))) if quote else ""
+                          item = next((entry for entry in feed_rows if family in (entry.get("raw") or [])), None)
+                          item_date = str((item or {}).get("price_date", "")).translate(DIGITS).replace("/", "-")
+                          feed_date = str(feed.get("published_date", "")).translate(DIGITS).replace("/", "-")
+                          expected = digits_only((item or {}).get("price", ""))
+                          if carry_forward_today and item and expected and item_date == feed_date:
+                              if actual != expected:
+                                  errors.append(f"homepage carry-forward price mismatch for {family}: feed={expected}, homepage={actual or 'missing'}")
+                          elif not quote or "استعلام" not in text_only(quote.group(1)):
+                              errors.append(f"homepage exposes a price without a same-day carry-forward or verification status for {family}")
                   else:
                       daily_text = text_only(daily.group(1)) if daily else ""
                       for item in feed_rows:
