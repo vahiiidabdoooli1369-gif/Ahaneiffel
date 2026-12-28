@@ -10,6 +10,7 @@ on:
       - 'sitemap*.xml'
       - 'llms.txt'
       - 'reference/ai-retrieval-map/**'
+      - '.github/workflows/ai-geo-integrity.yml'
   pull_request:
     branches: [main]
     paths:
@@ -20,6 +21,7 @@ on:
       - 'sitemap*.xml'
       - 'llms.txt'
       - 'reference/ai-retrieval-map/**'
+      - '.github/workflows/ai-geo-integrity.yml'
   workflow_dispatch:
 
 jobs:
@@ -157,6 +159,8 @@ jobs:
                   if number(value):
                       numeric_cells.append(value)
                       dated = bool(re.search(r'data-price-date="\d{4}-\d{2}-\d{2}"', attrs))
+                      date_match = re.search(r'data-price-date="(\d{4}-\d{2}-\d{2})"', attrs)
+                      row_date = date_match.group(1) if date_match else ""
                       historical = 'data-price-status="historical"' in attrs
                       row_verified = (
                           'data-price-status="verified"' in attrs
@@ -168,9 +172,17 @@ jobs:
                               for item in verified_items
                           )
                       )
+                      feed_date = str(feed.get("published_date", "")).translate(digits).replace("/", "-")
+                      carry_forward = (
+                          feed.get("source_type") == "manual-user-provided-carry-forward"
+                          and row_date == feed_date
+                          and 'data-price-status="carry-forward"' in attrs
+                          and 'data-price-verified="false"' in attrs
+                          and 'data-price-source=' in attrs
+                      )
                       if row_verified:
                           verified_cells.append(value)
-                      elif not dated or not historical:
+                      elif not historical and not carry_forward:
                           invalid_numeric_cells.append(value)
                   elif not ("استعلام" in value or "تماس" in value or "مشاهده نرخ" in value):
                       raise SystemExit(f"Unlabelled non-numeric quote cell: {value}")
@@ -180,9 +192,22 @@ jobs:
               for iso_date, jalali_label in (("1405-08-27", "۱۴۰۵/۰۸/۲۷"), ("1405-09-09", "۱۴۰۵/۰۹/۰۹")):
                   if f'data-price-date="{iso_date}"' in daily.group(1) and jalali_label not in visible_daily:
                       raise SystemExit(f"Historical quotes for {iso_date} are missing a visible date label")
+              carry_forward_today = (
+                  feed.get("source_type") == "manual-user-provided-carry-forward"
+                  and bool(feed.get("published_date"))
+                  and feed.get("published_date") in homepage
+              )
               for family, row_html in home_rows:
                   quote = re.search(r'<td\b[^>]*class="quote"[^>]*>([\s\S]*?)</td>', row_html, re.I)
-                  if not quote or "استعلام" not in text_only(quote.group(1)):
+                  actual = number(text_only(quote.group(1))) if quote else ""
+                  item = next((entry for entry in feed.get("rows", []) if family in (entry.get("raw") or [])), None)
+                  item_date = str((item or {}).get("price_date", "")).translate(digits).replace("/", "-")
+                  feed_date = str(feed.get("published_date", "")).translate(digits).replace("/", "-")
+                  expected = number((item or {}).get("price", ""))
+                  if carry_forward_today and item and expected and item_date == feed_date:
+                      if actual != expected:
+                          raise SystemExit(f"Carry-forward homepage/feed price mismatch: {family}")
+                  elif not quote or "استعلام" not in text_only(quote.group(1)):
                       raise SystemExit(f"Unverified homepage price is not safely suppressed: {family}")
               print(f"Mixed price mode OK: {len(numeric_cells) - len(verified_cells)} historical and {len(verified_cells)} independently verified quote cells; homepage fallback remains inquiry-only.")
           else:
