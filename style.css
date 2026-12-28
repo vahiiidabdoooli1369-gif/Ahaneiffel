@@ -1871,3 +1871,118 @@ body:not(.home-page) .site-footer a{color:#ffc18f!important}
 @media(prefers-reduced-motion:reduce){
   .home-page *, .home-page *:before, .home-page *:after{animation:none!important;transition:none!important}
 }
+
+
+/* AHAN EIFEL — UNIFIED BLUE GLASS SYSTEM FOR PRICE, PRODUCT & TOOL HUBS — 2026-12-28 */
+body:not(.home-page){
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(34,116,174,.22),transparent 36%),
+    radial-gradient(ellipse at 92% 18%,rgba(18,76,122,.24),transparent 34%),
+    linear-gradient(160deg,#061a2d 0%,#0a2945 52%,#071d32 100%)!important;
+  color:#eaf4fc!important;
+}
+body:not(.home-page) .site-header{
+  background:rgba(5,29,51,.76)!important;
+  border-bottom:1px solid rgba(207,232,252,.22)!important;
+  box-shadow:0 12px 35px rgba(0,10,25,.22)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+  backdrop-filter:blur(18px) saturate(140%)!important;
+}
+body:not(.home-page) .site-header .topbar{
+  background:rgba(8,45,75,.48)!important;border-bottom:1px solid rgba(217,239,255,.12)!important;
+  color:#dceeff!important;
+}
+body:not(.home-page) .site-header .topbar a,
+body:not(.home-page) .site-header .brand,
+body:not(.home-page) .site-header .brand b{color:#fff!important}
+body:not(.home-page) .site-header nav a{
+  color:#e3f2ff!important;border:1px solid transparent;
+}
+body:not(.home-page) .site-header nav a:hover,
+body:not(.home-page) .site-header nav a:focus-visible{
+  color:#fff!important;background:rgba(255,255,255,.1)!important;
+  border-color:rgba(214,238,255,.24)!important;
+}
+body:not(.home-page) .site-header .call-btn,
+body:not(.home-page) main :is(.button,.btn,.primary,.blue-btn,.call-btn,.tools-cta){
+  background:linear-gradient(135deg,#ffad55,#ff851b)!important;color:#102b46!important;
+  border:1px solid rgba(255,206,157,.75)!important;border-radius:999px!important;
+  box-shadow:0 8px 22px rgba(255,133,27,.2)!important;font-weight:900;
+}
+body:not(.home-page) main{
+  color:#eaf4fc!important;
+}
+body:not(.home-page) main :is(p,li,small,label){color:#d8e9f7}
+body:not(.home-page) main :is(h1,h2,h3,h4){color:#fff!important}
+body:not(.home-page) main :is(.article-page,.tools-page,.container){
+  color:inherit;
+}
+body:not(.home-page) main :is(.card,.box,.note,.notice,.quick,.tool-card,.knowledge-grid article,.price-tools .quick,.seo-cluster,.hub-navigation,.ae-search-hub,.ae-profile-live-prices,.size-intent-links,.ae-core-next-path,.ae-search-intent-routing,.ae-hub-intent-map,.entity-graph-links,.hub-network,.price-section,.tehran-card){
+  background:linear-gradient(145deg,rgba(28,91,137,.62),rgba(6,39,68,.76))!important;
+  border:1px solid rgba(211,236,255,.24)!important;border-radius:19px!important;
+  color:#eff8ff!important;box-shadow:0 16px 38px rgba(0,10,25,.2),inset 0 1px rgba(255,255,255,.1)!important;
+  -webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px);
+}
+body:not(.home-page) main :is(.card,.box,.tool-card,.knowledge-grid article,.quick,.price-section) :is(p,li,small){color:#dcecf9!important}
+body:not(.home-page) main :is(.link-grid a,.link-cloud a,.link-cloud li a,.brand-link,.size-intent-links a,.hub-navigation a,.knowledge-grid a){
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(220,240,255,.08)!important;color:#ffbd80!important;
+  border:1px solid rgba(213,237,255,.24)!important;border-radius:12px!important;
+  padding:10px 14px;transition:transform .2s,border-color .2s,background .2s;
+}
+body:not(.home-page) main :is(.link-grid a,.link-cloud a,.link-cloud li a,.brand-link,.size-intent-links a,.hub-navigation a,.knowledge-grid a):hover{
+  transform:translateY(-2px);background:rgba(255,255,255,.14)!important;border-color:#ffad59!important;
+}
+body:not(.home-page) main :is(.price-hero,.visual-hero,.hero,.tools-hero,.cta,.dark-panel,.sized-product-hero){
+  background:
+    radial-gradient(circle at 85% 20%,rgba(93,177,232,.23),transparent 32%),
+    linear-gradient(130deg,rgba(5,27,48,.94),rgba(15,76,119,.86))!important;
+  color:#fff!important;border:1px solid rgba(217,239,255,.24)!important;
+  border-radius:0 0 28px 28px!important;box-shadow:0 18px 48px rgba(0,8,22,.2);
+}
+body:not(.home-page) main :is(.price-hero,.visual-hero,.hero,.tools-hero,.cta,.dark-panel,.sized-product-hero) :is(h1,h2,h3,p,li,span,b,strong){color:#fff!important}
+body:not(.home-page) main :is(.price-meta span,.eyebrow,.brand-tag,.breadcrumbs){
+  color:#d8ecfb!important;
+}
+body:not(.home-page) main :is(.price-meta span,.brand-tag){
+  background:rgba(255,255,255,.1)!important;border:1px solid rgba(218,239,255,.24)!important;
+  border-radius:999px!important;padding:7px 12px;
+}
+body:not(.home-page) main .price-nav{
+  background:rgba(5,29,51,.86)!important;border-bottom:1px solid rgba(211,236,255,.2)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.16)!important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+body:not(.home-page) main .price-nav a{
+  color:#e9f5ff!important;background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(211,236,255,.2)!important;border-radius:999px!important;
+}
+body:not(.home-page) main :is(table,.price-table,.spec){
+  background:rgba(255,255,255,.97)!important;border:1px solid #cbd9e5!important;
+  border-radius:14px!important;overflow:hidden;
+}
+body:not(.home-page) main :is(table th,.price-table th,.spec th){
+  background:#102b46!important;color:#fff!important;border-color:#294a66!important;
+}
+body:not(.home-page) main :is(table td,.price-table td,.spec td){
+  color:#29445b!important;border-color:#e3ebf2!important;
+}
+body:not(.home-page) main :is(.table-wrap,.table-responsive){
+  border-radius:14px!important;box-shadow:0 10px 25px rgba(0,10,24,.16);
+}
+body:not(.home-page) main .tools-note,
+body:not(.home-page) main .note{
+  border-right:4px solid #ff851b!important;
+}
+body:not(.home-page) footer,body:not(.home-page) .site-footer{
+  background:rgba(3,19,34,.96)!important;color:#dcebf7!important;
+  border-top:1px solid rgba(217,239,255,.2)!important;
+}
+body:not(.home-page) footer :is(p,b,strong,h2,h3),
+body:not(.home-page) .site-footer :is(p,b,strong,h2,h3){color:#fff!important}
+body:not(.home-page) footer a,body:not(.home-page) .site-footer a{color:#ffbd80!important}
+@media(max-width:760px){
+  body:not(.home-page) .site-header{position:sticky!important;top:0}
+  body:not(.home-page) .site-header nav{padding-bottom:4px}
+  body:not(.home-page) main :is(.card,.box,.tool-card,.price-table-card){border-radius:15px!important}
+}
