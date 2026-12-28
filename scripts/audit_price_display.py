@@ -62,12 +62,16 @@ def inspect_cell(cell: dict) -> list[str]:
         except ValueError:
             issues.append("numeric-price-invalid-date")
     status = (cell.get("status") or "").strip().lower()
-    if status not in {"historical", "verified"}:
+    if status not in {"historical", "verified", "carry-forward"}:
         issues.append("numeric-price-missing-valid-status")
     if status == "verified" and (cell.get("verified") or "").strip().lower() != "true":
         issues.append("verified-price-missing-verification-flag")
     if status == "verified" and not (cell.get("source") or "").strip():
         issues.append("verified-price-missing-source")
+    if status == "carry-forward" and (cell.get("verified") or "").strip().lower() != "false":
+        issues.append("carry-forward-price-missing-false-verification-flag")
+    if status == "carry-forward" and not (cell.get("source") or "").strip():
+        issues.append("carry-forward-price-missing-source")
     return issues
 
 def inspect_page(path: Path) -> dict:
@@ -99,7 +103,10 @@ def self_test():
     text_only = QuoteParser()
     text_only.feed('<td class="quote">استعلام روز</td>')
     assert not NUMBER_RE.search(text_only.cells[0]["text"].translate(DIGITS))
-    print("Price display audit self-test passed (4 assertions).")
+    carry = QuoteParser()
+    carry.feed('<td class="quote" data-price-date="1405-10-07" data-price-status="carry-forward" data-price-verified="false" data-price-source="تمدید بدون تغییر">۱۲۰٬۰۰۰</td>')
+    assert not inspect_cell(carry.cells[0])
+    print("Price display audit self-test passed (5 assertions).")
 
 def main():
     ap = argparse.ArgumentParser()

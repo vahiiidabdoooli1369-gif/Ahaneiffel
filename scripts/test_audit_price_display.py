@@ -37,6 +37,18 @@ class PriceDisplayTests(unittest.TestCase):
         self.assertEqual(cell["status"], "verified")
         self.assertFalse(cell["verified"])
 
+    def test_carry_forward_price_requires_date_false_flag_and_source(self):
+        parser = MODULE.QuoteParser()
+        parser.feed('<td class="quote" data-price-date="1405-10-07" data-price-status="carry-forward" data-price-verified="false" data-price-source="تمدید بدون تغییر">۱۲۰٬۰۰۰ تومان</td>')
+        self.assertEqual(MODULE.inspect_cell(parser.cells[0]), [])
+
+    def test_carry_forward_without_source_or_false_flag_is_flagged(self):
+        parser = MODULE.QuoteParser()
+        parser.feed('<td class="quote" data-price-date="1405-10-07" data-price-status="carry-forward">۱۲۰٬۰۰۰ تومان</td>')
+        issues = MODULE.inspect_cell(parser.cells[0])
+        self.assertIn("carry-forward-price-missing-false-verification-flag", issues)
+        self.assertIn("carry-forward-price-missing-source", issues)
+
     def test_textual_inquiry_is_not_numeric_price(self):
         self.assertIsNone(MODULE.NUMBER_RE.search("استعلام روز".translate(MODULE.DIGITS)))
 
