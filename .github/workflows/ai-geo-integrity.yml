@@ -10,6 +10,7 @@ on:
       - 'sitemap*.xml'
       - 'llms.txt'
       - 'reference/ai-retrieval-map/**'
+      - '.github/workflows/ai-geo-integrity.yml'
   pull_request:
     branches: [main]
     paths:
@@ -20,6 +21,7 @@ on:
       - 'sitemap*.xml'
       - 'llms.txt'
       - 'reference/ai-retrieval-map/**'
+      - '.github/workflows/ai-geo-integrity.yml'
   workflow_dispatch:
 
 jobs:
