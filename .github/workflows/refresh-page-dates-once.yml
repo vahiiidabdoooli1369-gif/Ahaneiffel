@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - '.github/date-refresh.trigger'
+      - 'site-config.json'
+      - 'robots.txt'
   workflow_dispatch:
 permissions:
   contents: write
