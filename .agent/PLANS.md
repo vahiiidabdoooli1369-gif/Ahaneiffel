@@ -201,3 +201,16 @@ Keep plans factual and update them as discoveries change the approach. Do not in
 - Kept timestamp-only fallback only when Intl Persian-calendar support itself is unavailable.
 - Added a regression test for a recent timestamp with a missing publication date.
 - No price data is edited; the display stays visible and is labelled for review.
+
+
+## Current execution: 12-principle design system and staging-domain separation (2026-12-31)
+
+- **Objective:** Apply a consistent 12-principle UI foundation to the ahaneiffel.top staging site while establishing ahaneiffel.com as the production domain.
+- **Current state:** The repository is GitHub Pages for ahaneiffel.top, with 558 HTML pages, a shared root style.css, and current self-canonicals on .top. The live .com storefront has a different CMS and route structure; exact page parity is not established.
+- **Constraints:** Do not edit the .com production storefront from this repository. Keep .top accessible for visual review but noindex,follow. Do not point .top canonicals at .com without route-by-route parity verification. Preserve Persian RTL, product content, prices, and business data.
+- **Files/components in scope:** style.css, site-config.json, AGENTS.md, robots.txt, scripts/mark-staging-noindex.py, scripts/update-style-version.py, the one-time date refresh workflow, and repository-wide HTML metadata refreshed by that workflow.
+- **Implementation steps:** Add shared design tokens and responsive interaction rules; declare .com as production and .top as staging; add a noindex staging pass and stylesheet cache-version pass; refresh visible and structured page dates to the current Tehran Jalali date through the existing owner-requested workflow.
+- **Validation:** Run script self-tests, repository HTML/SEO integrity checks, and inspect representative home, product, price, guide, and tool pages on mobile and desktop. Live deployment and Google deindexing are separate post-merge checks.
+- **Risks:** The .com CMS cannot inherit CSS from this repository. .top noindex must not be blocked by robots.txt. Existing .top self-canonicals are retained until verified .com equivalents are mapped.
+- **Rollback:** Revert the review PR; restore the prior workflow and staging metadata only if the owner decides .top should remain independently indexable.
+- **Completion status:** Design tokens and staging scripts prepared on a review branch; date/noindex automation and PR checks pending.
