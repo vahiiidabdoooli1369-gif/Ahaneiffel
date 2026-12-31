@@ -4,3 +4,4 @@ Disallow: /404.html
 
 # This host is a staging environment. Crawlers must be able to read noindex tags.
 # Production site: https://ahaneiffel.com/
+Sitemap: https://ahaneiffel.top/sitemap.xml
