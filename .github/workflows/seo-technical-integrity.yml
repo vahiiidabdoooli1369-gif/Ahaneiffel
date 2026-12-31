@@ -5,6 +5,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'site-config.json'
+      - 'reference/ai-retrieval-map/index.html'
+      - '.github/workflows/seo-technical-integrity.yml'
 
 jobs:
   seo-integrity:
