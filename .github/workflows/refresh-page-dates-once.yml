@@ -1,4 +1,4 @@
-name: One-time site-wide page date refresh
+name: One-time staging date and noindex refresh
 on:
   push:
     paths:
@@ -19,17 +19,25 @@ jobs:
           fetch-depth: 0
       - name: Validate Jalali conversion
         run: python3 scripts/update-page-dates.py --self-test
-      - name: Refresh every HTML page and sitemap to today's Tehran date
+      - name: Validate staging and stylesheet scripts
+        run: |
+          python3 scripts/mark-staging-noindex.py --self-test
+          python3 scripts/update-style-version.py --self-test
+      - name: Refresh all page dates to today's Tehran date
         run: python3 scripts/update-page-dates.py --today
-      - name: Commit and publish date metadata
+      - name: Mark every staging page noindex and refresh design-system cache key
+        run: |
+          python3 scripts/mark-staging-noindex.py
+          python3 scripts/update-style-version.py
+      - name: Commit refreshed staging metadata
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -f .github/date-refresh.trigger
-          git add '*.html' '*.xml' .github/date-refresh.trigger
+          git add '*.html' '*.xml' robots.txt .github/date-refresh.trigger
           if git diff --cached --quiet; then
-            echo "No date metadata needed updating."
+            echo "No staging metadata changes needed."
           else
-            git commit -m "chore(seo): refresh all page dates to current Tehran date"
+            git commit -m "chore(staging): refresh dates, noindex and design cache"
             git push
           fi
