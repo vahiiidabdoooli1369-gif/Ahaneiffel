@@ -2098,3 +2098,226 @@ body{
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* =========================================================
+   AHAN EIFEL DESIGN SYSTEM v2 — 12 PRINCIPLES
+   Applies to the .top staging build only. Production remains .com.
+   ========================================================= */
+:root{
+  /* 08 — Design tokens */
+  --ae-color-navy:#102B46;
+  --ae-color-blue:#17466B;
+  --ae-color-orange:#FF851B;
+  --ae-color-ink:#142f48;
+  --ae-color-muted:#526b80;
+  --ae-color-paper:#fff;
+  --ae-color-canvas:#f3f7fb;
+  --ae-color-line:#d8e3ed;
+  --ae-color-on-dark:#f7fbff;
+  --ae-color-on-dark-muted:#d8e8f5;
+  --ae-space-0:0;
+  --ae-space-1:.25rem;
+  --ae-space-2:.5rem;
+  --ae-space-3:.75rem;
+  --ae-space-4:1rem;
+  --ae-space-5:1.25rem;
+  --ae-space-6:1.5rem;
+  --ae-space-8:2rem;
+  --ae-space-10:2.5rem;
+  --ae-space-12:3rem;
+  --ae-space-16:4rem;
+  --ae-text-xs:clamp(.76rem,.72rem + .12vw,.82rem);
+  --ae-text-sm:clamp(.88rem,.84rem + .16vw,.96rem);
+  --ae-text-base:clamp(.98rem,.94rem + .18vw,1.06rem);
+  --ae-text-lg:clamp(1.12rem,1.04rem + .35vw,1.3rem);
+  --ae-text-xl:clamp(1.3rem,1.16rem + .65vw,1.65rem);
+  --ae-text-2xl:clamp(1.55rem,1.3rem + 1vw,2.1rem);
+  --ae-text-3xl:clamp(1.9rem,1.45rem + 1.8vw,2.8rem);
+  --ae-radius-sm:.65rem;
+  --ae-radius-md:1rem;
+  --ae-radius-lg:1.4rem;
+  --ae-radius-pill:999px;
+  --ae-shadow-1:0 3px 12px rgba(16,43,70,.07);
+  --ae-shadow-2:0 10px 28px rgba(16,43,70,.11);
+  --ae-shadow-3:0 20px 48px rgba(6,27,48,.17);
+  --ae-ease:cubic-bezier(.2,.7,.2,1);
+  --ae-fast:150ms;
+  --ae-normal:230ms;
+  --ae-slow:360ms;
+  --ae-container: min(1200px, calc(100% - 40px));
+}
+
+/* 01 — Hierarchy | 04 — Type scale */
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  font-size:var(--ae-text-base);
+  line-height:1.8;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+main :where(h1,h2,h3,h4,h5){
+  max-width:24ch;
+  line-height:1.48;
+  text-wrap:balance;
+  letter-spacing:-.025em;
+  margin-block:0 .65em;
+}
+main h1{font-size:var(--ae-text-3xl);font-weight:950}
+main h2{font-size:var(--ae-text-2xl);font-weight:900}
+main h3{font-size:var(--ae-text-xl);font-weight:850}
+main h4{font-size:var(--ae-text-lg);font-weight:800}
+main h5{font-size:var(--ae-text-base);font-weight:800}
+main :where(p,li){line-height:1.95}
+main :where(small,.muted,.caption,.meta){font-size:var(--ae-text-sm)}
+
+/* 02 — Grid system | 03 — Spacing scale | 06 — Alignment */
+:where(main,.site-main) > :where(.container,.wide,.wrap,.wrapper){
+  width:var(--ae-container);
+  max-width:1200px;
+  margin-inline:auto;
+}
+main :where(.cards-grid,.product-grid,.tool-grid,.knowledge-grid,.link-grid,.ae-grid){
+  display:grid;
+  grid-template-columns:repeat( auto-fit, minmax(min(100%, 230px),1fr));
+  gap:clamp(12px,2vw,24px);
+  align-items:stretch;
+}
+main :where(.section,.content-section,.product-section,.price-section,.knowledge-section){
+  margin-block:clamp(24px,4vw,52px);
+}
+main :where(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card,.tehran-card,.ae-card){
+  padding:clamp(16px,2.2vw,26px);
+  min-width:0;
+}
+main :where(.section-heading,.section-head,.ae-section-head){
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:var(--ae-space-4);
+  margin-block-end:var(--ae-space-5);
+}
+
+/* 05 — Color contrast */
+main :where(p,li,label,small){color:inherit}
+main :where(.muted,.caption,.meta){color:var(--ae-color-muted)}
+main :where(a){text-decoration-thickness:1px;text-underline-offset:3px}
+main :where(.hero,.price-hero,.visual-hero,.tools-hero,.dark-panel,.sized-product-hero){
+  color:var(--ae-color-on-dark);
+}
+main :where(.hero,.price-hero,.visual-hero,.tools-hero,.dark-panel,.sized-product-hero) :where(p,li,small,span){
+  color:var(--ae-color-on-dark-muted);
+}
+main :where(.hero,.price-hero,.visual-hero,.tools-hero,.dark-panel,.sized-product-hero) :where(h1,h2,h3,h4,strong,b){
+  color:#fff;
+}
+
+/* 07 — Consistency: shared surfaces, controls and shape language */
+main :where(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card,.tehran-card,.ae-card){
+  border-radius:var(--ae-radius-md);
+  border:1px solid var(--ae-color-line);
+  box-shadow:var(--ae-shadow-1);
+  min-width:0;
+}
+main :where(.button,.btn,.primary,.blue-btn,.call-btn,.tools-cta,button[type="submit"],input[type="submit"]){
+  min-height:46px;
+  padding:11px 18px;
+  border-radius:12px;
+  font-weight:850;
+}
+main :where(input,select,textarea){
+  max-width:100%;
+  min-height:44px;
+  border-radius:var(--ae-radius-sm);
+}
+main :where(table,.price-table,.spec){
+  width:100%;
+  max-width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+}
+main :where(th,td){padding:12px 14px;vertical-align:middle}
+
+/* 09 — Layered depth | 10 — Soft shadows */
+main :where(.hero,.price-hero,.visual-hero,.tools-hero,.dark-panel,.sized-product-hero){
+  position:relative;
+  isolation:isolate;
+  box-shadow:var(--ae-shadow-3);
+}
+main :where(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card,.tehran-card){
+  box-shadow:var(--ae-shadow-1);
+}
+main :where(.site-header,.price-nav){
+  z-index:50;
+}
+
+/* 11 — Micro-interactions and keyboard visibility */
+main :where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--ae-color-orange);
+  outline-offset:3px;
+}
+main :where(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card,button,.button,.btn,a){
+  transition:
+    transform var(--ae-normal) var(--ae-ease),
+    box-shadow var(--ae-normal) var(--ae-ease),
+    border-color var(--ae-normal) var(--ae-ease),
+    background-color var(--ae-normal) var(--ae-ease);
+}
+@media(hover:hover) and (pointer:fine){
+  main :where(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card):hover{
+    transform:translateY(-3px);
+    box-shadow:var(--ae-shadow-2);
+  }
+  main :where(button,.button,.btn,a.button,a.btn):hover{
+    transform:translateY(-2px);
+  }
+}
+
+/* 12 — Responsive: no page-level horizontal overflow */
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,iframe{max-width:100%}
+main :where(.table-wrap,.table-responsive,.price-table-wrap){
+  max-width:100%;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+}
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  body{overflow-x:clip}
+  :where(main,.site-main) > :where(.container,.wide,.wrap,.wrapper){
+    width:min(100% - 28px,1200px);
+  }
+  main :where(.cards-grid,.product-grid,.tool-grid,.knowledge-grid,.link-grid,.ae-grid){
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  main :where(.section,.content-section,.product-section,.price-section,.knowledge-section){
+    margin-block:28px;
+  }
+  main :where(.section-heading,.section-head,.ae-section-head){
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  main :where(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card,.tehran-card,.ae-card){
+    padding:15px;
+  }
+  main :where(.button,.btn,.primary,.blue-btn,.call-btn,.tools-cta){
+    max-width:100%;
+    white-space:normal;
+  }
+}
+@media(max-width:420px){
+  main :where(.cards-grid,.product-grid,.tool-grid,.knowledge-grid,.link-grid,.ae-grid){
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
