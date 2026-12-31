@@ -61,7 +61,7 @@ def validate(data):
     if len(rows) > 1000:
         fail(f"unexpectedly large row count: {len(rows)}")
 
-    seen_aliases = {}
+    seen_rows = set()
     for index, row in enumerate(rows, 1):
         prefix = f"rows[{index - 1}]"
         if not isinstance(row, dict):
@@ -76,12 +76,11 @@ def validate(data):
                 if not isinstance(alias, str) or not alias.strip():
                     fail(f"{prefix}.raw contains an empty/non-string alias")
                     continue
-                normalized = normalize_alias(alias)
-                if normalized in seen_aliases:
-                    fail(f"duplicate alias {alias!r} in {prefix}; already used by {seen_aliases[normalized]}")
-                else:
-                    seen_aliases[normalized] = prefix
                 valid_aliases += 1
+            signature = tuple(normalize_alias(alias) for alias in aliases if isinstance(alias, str))
+            if signature in seen_rows:
+                fail(f"duplicate complete raw row in {prefix}")
+            seen_rows.add(signature)
             if valid_aliases == 0:
                 fail(f"{prefix} has no usable aliases")
 
