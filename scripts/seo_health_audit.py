@@ -41,7 +41,7 @@ for p in htmls:
     m=re.search(r"<title>\s*(.*?)\s*</title>",s,re.I|re.S)
     if m and not is_noindex and not is_alias:
         titles[re.sub(r"\s+"," ",m.group(1)).strip()].append(rel)
-    elif not m and not is_noindex:
+    elif not m and not is_noindex and not is_alias:
         issues.append(f"NO_TITLE {rel}")
 
     m=re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']',s,re.I)
@@ -61,7 +61,7 @@ for p in htmls:
         issues.append(f"NO_CANONICAL {rel}")
 
     h1=len(re.findall(r"<h1\b",s,re.I))
-    if h1!=1 and not is_noindex and not is_404:
+    if h1!=1 and not is_noindex and not is_alias and not is_404:
         issues.append(f"H1_COUNT {rel}={h1}")
 
     if "/assets/social-float.js" not in s and rel!="404.html":
