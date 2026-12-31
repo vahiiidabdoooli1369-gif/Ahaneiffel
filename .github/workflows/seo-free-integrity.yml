@@ -96,6 +96,10 @@ jobs:
               "llms.txt",
               "reference/ai-retrieval-map/index.html",
               "scripts/update_market_prices.py",
+              "site-config.json",
+              "AGENTS.md",
+              ".agent/PLANS.md",
+              "robots.txt",
           }
           hits = []
           for path in Path(".").rglob("*"):
@@ -114,7 +118,7 @@ jobs:
           if hits:
               print("\n".join(hits))
               raise SystemExit("Unexpected ahaneiffel.com reference outside approved brand/entity files.")
-          print("Approved: .com is the main business domain; .top remains the canonical host for this repository.")
+          print("Approved: .com is production; .top is the noindex staging host for this repository.")
           PY
 
       - name: Summary
