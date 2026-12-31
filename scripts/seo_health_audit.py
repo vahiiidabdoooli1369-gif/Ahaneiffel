@@ -6,6 +6,9 @@ from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE="https://ahaneiffel.top/"
+CONFIG_PATH=ROOT/"site-config.json"
+CONFIG=__import__("json").loads(CONFIG_PATH.read_text(encoding="utf-8")) if CONFIG_PATH.exists() else {}
+IS_STAGING=CONFIG.get("environment")=="staging" and CONFIG.get("staging_domain","").rstrip("/")=="https://ahaneiffel.top"
 htmls=[p for p in ROOT.rglob("*.html") if ".git" not in p.parts]
 titles=defaultdict(list); metas=defaultdict(list); cans=defaultdict(list)
 issues=[]; zwnj=[]
@@ -61,7 +64,7 @@ for p in htmls:
     if "/assets/social-float.js" not in s and rel!="404.html":
         issues.append(f"NO_SOCIAL_FLOAT {rel}")
 
-    if is_noindex and rel not in ("404.html","search/index.html") and not rel.startswith("local/tehran/regions/"):
+    if is_noindex and not IS_STAGING and rel not in ("404.html","search/index.html") and not rel.startswith("local/tehran/regions/"):
         has_redirect=("http-equiv=\"refresh\"" in s.lower()) or ("location.replace(" in s.lower())
         canonical_is_valid=same_site(canonical)
         source_url=SITE+rel
