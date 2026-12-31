@@ -36,7 +36,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -f .github/date-refresh.trigger
-          git add -A -- '*.html' '*.xml' robots.txt .github/date-refresh.trigger
+          git add -A -- '*.html' '*.xml' robots.txt .github/
           if git diff --cached --quiet; then
             echo "No staging metadata changes needed."
           else
