@@ -1,10 +1,10 @@
 {
-  "primary_domain": "https://ahaneiffel.com",
-  "canonical_domain": "https://ahaneiffel.com",
-  "staging_domain": "https://ahaneiffel.top",
-  "environment": "staging",
-  "staging_robots": "noindex,follow",
   "brand": "آهن ایفل",
-  "language": "fa",
-  "production_canonical_policy": "Only map a staging route to an exact verified production equivalent; never assume path parity."
+  "brand_primary_domain": "https://ahaneiffel.com",
+  "active_brand_site": "https://ahaneiffel.top",
+  "environment": "brand-site",
+  "site_role": "active-brand-and-content-site",
+  "canonical_policy": "Use self-canonical URLs on ahaneiffel.top for unique pages. Link to ahaneiffel.com as the primary brand website. Only redirect or canonicalize a page when an exact equivalent has been verified; do not blanket-canonicalize this domain to .com.",
+  "indexing": "index,follow",
+  "brand_consistency": "Shared Ahaneiffel identity, logo, contact details, colors and editorial standards across both domains."
 }
