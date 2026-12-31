@@ -1,1 +1,0 @@
-Run final staging metadata verification for the 12-principle design system deployment.
