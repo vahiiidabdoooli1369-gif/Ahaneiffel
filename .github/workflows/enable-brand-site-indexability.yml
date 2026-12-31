@@ -1,0 +1,41 @@
+name: Enable active Ahaneiffel brand-site indexability
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site-config.json'
+      - 'scripts/mark-staging-noindex.py'
+      - '.github/workflows/enable-brand-site-indexability.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ahaneiffel-brand-site-indexability
+  cancel-in-progress: false
+
+jobs:
+  apply-indexability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Validate active brand-site configuration
+        run: python3 scripts/mark-staging-noindex.py --self-test
+      - name: Apply indexable robots directives to all HTML pages
+        run: python3 scripts/mark-staging-noindex.py
+      - name: Commit indexability updates
+        run: |
+          if git diff --quiet; then
+            echo "All pages already have indexable robots directives"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          git commit -m "seo(brand): enable indexing across active Ahaneiffel top site"
+          git push origin main
