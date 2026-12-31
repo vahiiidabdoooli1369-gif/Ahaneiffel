@@ -2,28 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-# OpenAI search and retrieval
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-# Anthropic search and retrieval
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-# Perplexity search
-User-agent: PerplexityBot
-Allow: /
-
-Sitemap: https://ahaneiffel.top/sitemap.xml
+# This host is a staging environment. Crawlers must be able to read noindex tags.
+# Production site: https://ahaneiffel.com/
