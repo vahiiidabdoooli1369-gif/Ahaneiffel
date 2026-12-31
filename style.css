@@ -1986,3 +1986,115 @@ body:not(.home-page) footer a,body:not(.home-page) .site-footer a{color:#ffbd80!
   body:not(.home-page) .site-header nav{padding-bottom:4px}
   body:not(.home-page) main :is(.card,.box,.tool-card,.price-table-card){border-radius:15px!important}
 }
+
+
+/* AHAN EIFEL — 12-PRINCIPLE DESIGN SYSTEM — 2026-12-31 */
+:root{
+  --ae-navy:#102B46;
+  --ae-blue:#17466B;
+  --ae-orange:#FF851B;
+  --ae-ink:#18344d;
+  --ae-muted:#687f94;
+  --ae-surface:#ffffff;
+  --ae-surface-soft:#f3f7fb;
+  --ae-border:#d7e2ec;
+  --ae-shadow-sm:0 4px 14px rgba(16,43,70,.07);
+  --ae-shadow-md:0 12px 30px rgba(16,43,70,.11);
+  --ae-shadow-lg:0 22px 48px rgba(16,43,70,.16);
+  --ae-radius-sm:10px;
+  --ae-radius-md:16px;
+  --ae-radius-lg:24px;
+  --ae-space-1:4px;
+  --ae-space-2:8px;
+  --ae-space-3:12px;
+  --ae-space-4:16px;
+  --ae-space-5:20px;
+  --ae-space-6:24px;
+  --ae-space-8:32px;
+  --ae-space-10:40px;
+  --ae-space-12:48px;
+  --ae-content-width:1200px;
+  --ae-motion-fast:160ms;
+  --ae-motion-base:240ms;
+  --ae-motion-slow:360ms;
+  --ae-ease:cubic-bezier(.2,.7,.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  font-family:"Vazirmatn",Tahoma,"Segoe UI",Arial,sans-serif;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+:where(.wide,.container,.wrap,.wrapper){max-width:var(--ae-content-width)}
+:where(main) :where(h1,h2,h3,h4,h5){
+  text-wrap:pretty;
+  line-height:1.55;
+  letter-spacing:-.02em;
+}
+:where(main) h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900}
+:where(main) h2{font-size:clamp(1.35rem,2.5vw,2rem);font-weight:850}
+:where(main) h3{font-size:clamp(1.08rem,1.8vw,1.35rem);font-weight:800}
+:where(main) p{line-height:1.95}
+:where(main) :is(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card,.knowledge-grid article,.tehran-card){
+  border-radius:var(--ae-radius-md);
+  transition:transform var(--ae-motion-base) var(--ae-ease),box-shadow var(--ae-motion-base) var(--ae-ease),border-color var(--ae-motion-base) var(--ae-ease);
+}
+:where(main) :is(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card):hover{
+  transform:translateY(-3px);
+  box-shadow:var(--ae-shadow-md);
+}
+:where(main) :is(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid rgba(255,133,27,.78);
+  outline-offset:3px;
+}
+:where(main) :is(.button,.btn,.primary,.blue-btn,.call-btn,.tools-cta,button[type="submit"]){
+  min-height:44px;
+  border-radius:12px;
+  font-weight:850;
+  transition:transform var(--ae-motion-fast) var(--ae-ease),box-shadow var(--ae-motion-fast) var(--ae-ease),filter var(--ae-motion-fast) var(--ae-ease);
+}
+:where(main) :is(.button,.btn,.primary,.blue-btn,.call-btn,.tools-cta,button[type="submit"]):hover{
+  transform:translateY(-2px);
+  filter:saturate(1.08);
+  box-shadow:var(--ae-shadow-md);
+}
+:where(main) :is(input,select,textarea){
+  min-height:44px;
+  border:1px solid var(--ae-border);
+  border-radius:var(--ae-radius-sm);
+  padding:10px 12px;
+  max-width:100%;
+}
+:where(main) :is(table,.price-table,.spec){
+  border-collapse:separate;
+  border-spacing:0;
+  width:100%;
+  max-width:100%;
+}
+:where(main) :is(.table-wrap,.table-responsive){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+:where(main) img{height:auto;max-width:100%}
+:where(main) :is(.section,.content-section,.product-section,.price-section){scroll-margin-top:100px}
+:where(main) :is(.eyebrow,.badge,.brand-tag,.price-meta span){
+  letter-spacing:0;
+  font-weight:800;
+}
+:where(main) a:not(.button):not(.btn):not(.primary):not(.call-btn){text-underline-offset:3px}
+@media(min-width:761px){
+  :where(main) :is(.grid,.cards-grid,.product-grid,.tool-grid,.link-grid){align-items:stretch}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  body{overflow-x:clip}
+  :where(main) :is(.container,.wide,.wrap,.wrapper){width:min(100% - 28px,var(--ae-content-width))}
+  :where(main) :is(.card,.box,.tool-card,.product-card,.price-card,.featured-card,.price-table-card){border-radius:14px}
+  :where(main) :is(.button,.btn,.primary,.blue-btn,.call-btn,.tools-cta){max-width:100%;white-space:normal}
+  :where(main) :is(table,.price-table,.spec){font-size:13px}
+  :where(main) :is(.grid,.cards-grid,.product-grid,.tool-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  :where(main) :is(.grid,.cards-grid,.product-grid,.tool-grid){grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
