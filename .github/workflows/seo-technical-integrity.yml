@@ -20,7 +20,7 @@ jobs:
           set -euo pipefail
           python3 <<'PY'
           from pathlib import Path
-          import re, sys
+          import re, sys, json
           from urllib.parse import urlparse
 
           root = Path('.')
