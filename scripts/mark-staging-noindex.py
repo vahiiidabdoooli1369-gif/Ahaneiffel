@@ -10,28 +10,28 @@ CONFIG = json.loads((ROOT / "site-config.json").read_text(encoding="utf-8"))
 ACTIVE = CONFIG.get("environment") == "brand-site" and CONFIG.get("active_brand_site", "").rstrip("/") == "https://ahaneiffel.top"
 EXCLUDED = {".git", "node_modules", ".venv"}
 INDEX = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
-META_RE = re.compile(r'<meta\\b(?=[^>]*\\bname\\s*=\\s*["\\'](robots|googlebot|bingbot)["\\'])[^>]*>', re.I)
+META_RE = re.compile(r"""<meta\b(?=[^>]*\bname\s*=\s*["'](robots|googlebot|bingbot)["'])[^>]*>""", re.I)
 
 def transform(source: str) -> str:
     tags = list(META_RE.finditer(source))
     names = set()
     for match in reversed(tags):
         tag = match.group(0)
-        name_match = re.search(r'\\bname\\s*=\\s*["\\'](robots|googlebot|bingbot)["\\']', tag, re.I)
+        name_match = re.search(r"""\bname\s*=\s*["'](robots|googlebot|bingbot)["']""", tag, re.I)
         if not name_match:
             continue
         name = name_match.group(1).lower()
         names.add(name)
-        updated = re.sub(r'\\bcontent\\s*=\\s*(["\\'])[^"\\']*\\1', lambda m: 'content="' + INDEX + '"', tag, flags=re.I)
-        if updated == tag and not re.search(r'\\bcontent\\s*=', tag, re.I):
+        updated = re.sub(r"""\bcontent\s*=\s*(["'])[^"']*\1""", lambda m: 'content="' + INDEX + '"', tag, flags=re.I)
+        if updated == tag and not re.search(r"\bcontent\s*=", tag, re.I):
             updated = tag[:-1] + ' content="' + INDEX + '">'
         source = source[:match.start()] + updated + source[match.end():]
-    head = re.search(r'<head\\b[^>]*>', source, re.I)
+    head = re.search(r"<head\b[^>]*>", source, re.I)
     if not head:
         raise ValueError("HTML document has no head element")
     missing = [name for name in ("robots", "googlebot") if name not in names]
     if missing:
-        tags = "".join('\\n<meta name="' + name + '" content="' + INDEX + '">' for name in missing)
+        tags = "".join('\n<meta name="' + name + '" content="' + INDEX + '">' for name in missing)
         source = source[:head.end()] + tags + source[head.end():]
     return source
 
@@ -61,7 +61,7 @@ def main():
             changed.append(path.relative_to(ROOT).as_posix())
     print(f"Indexable robots directives applied to {len(changed)} HTML pages.")
     if changed:
-        print("\\n".join(changed[:30]))
+        print("\n".join(changed[:30]))
 
 if __name__ == "__main__":
     main()
