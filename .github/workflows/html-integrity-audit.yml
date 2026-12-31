@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Run 12-principle design-system audit
+        run: python3 scripts/audit_design_system.py
       - name: Run HTML integrity audit
         run: python3 scripts/static_html_integrity_audit.py
       - name: Test SEO metadata audit

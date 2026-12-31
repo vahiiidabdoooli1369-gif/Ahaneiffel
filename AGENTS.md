@@ -1,25 +1,30 @@
 # Ahaneiffel Agent Contract
 
 ## Mission
-Maintain ahaneiffel.top as a steel-sales website with a focus on technical SEO, AI/GEO discoverability, performance, internal linking, structured data, accessibility, and safe development.
+Maintain ahaneiffel.top as the staging and development environment for the primary Ahaneiffel website at ahaneiffel.com. Focus on the shared design system, technical SEO validation, AI/GEO discoverability, performance, accessibility, and safe release practices.
 
 ## Rules
-1. Work only on ahaneiffel.top. Do not introduce ahaneiffel.com URLs unless explicitly required.
-2. Never change prices, inventory, customer data, orders, or production APIs unless explicitly authorized.
-3. Inspect the repository and existing workflows before changing code; do not repeat completed work.
-4. Prefer small, reviewable patches over broad rewrites.
-5. Preserve working design/components unless a visual change is required.
-6. Primary canonical URLs must use https://ahaneiffel.top/.
+1. Work only on ahaneiffel.top and its GitHub Pages repository unless the owner explicitly authorizes production changes on ahaneiffel.com.
+2. ahaneiffel.com is the production brand domain and source of truth. ahaneiffel.top is staging only and must remain noindex.
+3. Do not point a staging canonical to a production URL unless the exact destination route has been verified to exist and represent the same content.
+4. Never change prices, inventory, customer data, orders, or production APIs unless explicitly authorized.
+5. Inspect the repository and existing workflows before changing code; do not repeat completed work.
+6. Prefer small, reviewable patches over broad rewrites.
 7. Preserve Persian/RTL content and do not delete useful content merely to shorten pages.
-8. Never fabricate reviews, ratings, prices, stock, certifications, authorship, or business claims.
+8. Never fabricate reviews, ratings, prices, stock, certifications, authorship, business claims, or freshness.
 9. Never expose secrets, tokens, API keys, or credentials.
-10. Run relevant tests/audits after changes.
+10. Run relevant tests/audits after changes and distinguish repository validation from live production verification.
 11. Never merge pull requests automatically. Work must end in a reviewable PR.
 12. If a task is ambiguous or destructive, stop and report the blocker.
 
+## Design system
+Use the 12 principles as shared defaults across the site: hierarchy, grid, spacing scale, type scale, color contrast, alignment, consistency, design tokens, layered depth, soft shadows, micro-interactions, and responsive behavior.
+Brand tokens: navy #102B46, blue #17466B, orange #FF851B. Preserve readable contrast, keyboard focus, reduced-motion preferences, and mobile layouts without horizontal overflow.
+
 ## SEO/GEO priorities
-- Crawlability and indexability
-- Canonicals, robots, sitemap integrity
+- Production domain: https://ahaneiffel.com/
+- Staging domain: https://ahaneiffel.top/ (noindex,follow)
+- Route parity and canonical mapping must be verified, never inferred.
 - Useful unique titles/descriptions and one useful H1
 - Internal linking and topical clusters
 - Structured data validity

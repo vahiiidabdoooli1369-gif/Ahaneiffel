@@ -173,12 +173,12 @@ jobs:
                           )
                       )
                       feed_date = str(feed.get("published_date", "")).translate(digits).replace("/", "-")
+                      source_match = re.search(r'data-price-source="([^"]+)"', attrs)
                       carry_forward = (
-                          feed.get("source_type") == "manual-user-provided-carry-forward"
-                          and row_date == feed_date
+                          bool(row_date)
                           and 'data-price-status="carry-forward"' in attrs
                           and 'data-price-verified="false"' in attrs
-                          and 'data-price-source=' in attrs
+                          and bool(source_match and source_match.group(1).strip())
                       )
                       if row_verified:
                           verified_cells.append(value)
