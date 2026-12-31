@@ -1,6 +1,5 @@
 name: SEO Technical Integrity
-# Post-repair verification trigger: audit the repaired repository state.
-# Final verification pass after canonical and noindex handling fixes.
+# Validate active brand-site policy; inspect robots meta tags, not explanatory text.
 
 on:
   push:
@@ -122,13 +121,15 @@ jobs:
           # must remain noindex. The production .com CMS is managed separately.
           config_path=root/'site-config.json'
           config=json.loads(config_path.read_text(encoding='utf-8')) if config_path.exists() else {}
-          is_staging=(config.get('environment')=='staging' and config.get('staging_domain','').rstrip('/')=='https://ahaneiffel.top')
+          is_active=(config.get('environment')=='brand-site' and config.get('active_brand_site','').rstrip('/')=='https://ahaneiffel.top')
           ai=root/'reference/ai-retrieval-map/index.html'
           if not ai.exists(): errors.append('20 AI retrieval map missing')
           else:
               a=text(ai)
-              if is_staging and 'content="noindex' not in a.lower(): errors.append('20 staging AI retrieval map must be noindex')
-              if not is_staging and 'content="noindex' in a.lower(): errors.append('20 production AI retrieval map is noindex')
+              robots_tags=metas(a,'robots') + metas(a,'googlebot')
+              map_is_noindex=any('noindex' in tag.lower() for tag in robots_tags)
+              if is_active and map_is_noindex: errors.append('20 active brand-site AI retrieval map must be indexable')
+              if not is_active: errors.append('20 site-config does not identify the active .top brand site')
               if 'https://ahaneiffel.top/reference/ai-retrieval-map/' not in a: errors.append('20 AI retrieval map canonical missing')
 
           if errors:
