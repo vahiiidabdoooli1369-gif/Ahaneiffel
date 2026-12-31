@@ -5,7 +5,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "20261231-12principles"
+VERSION = "20270101-12principles-v2"
 EXCLUDED = {".git", "node_modules", ".venv"}
 LINK_RE = re.compile(r'''(href\s*=\s*["'])([^"']*style\.css(?:\?[^"']*)?)(["'])''', re.I)
 
