@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SITE="https://ahaneiffel.top/"
 CONFIG_PATH=ROOT/"site-config.json"
 CONFIG=__import__("json").loads(CONFIG_PATH.read_text(encoding="utf-8")) if CONFIG_PATH.exists() else {}
-IS_STAGING=CONFIG.get("environment")=="staging" and CONFIG.get("staging_domain","").rstrip("/")=="https://ahaneiffel.top"
+IS_STAGING=False
 htmls=[p for p in ROOT.rglob("*.html") if ".git" not in p.parts]
 titles=defaultdict(list); metas=defaultdict(list); cans=defaultdict(list)
 issues=[]; zwnj=[]
