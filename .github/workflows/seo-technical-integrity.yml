@@ -117,12 +117,18 @@ jobs:
           for p in html_files:
               if 'robots-note.html' in text(p): errors.append(f'19 stale robots-note link: {p}')
 
-          # 20: AI retrieval map remains indexable and canonicalized
+          # 20: AI retrieval map follows the declared domain role.
+          # The .top repository is staging; its pages (including the retrieval map)
+          # must remain noindex. The production .com CMS is managed separately.
+          config_path=root/'site-config.json'
+          config=json.loads(config_path.read_text(encoding='utf-8')) if config_path.exists() else {}
+          is_staging=(config.get('environment')=='staging' and config.get('staging_domain','').rstrip('/')=='https://ahaneiffel.top')
           ai=root/'reference/ai-retrieval-map/index.html'
           if not ai.exists(): errors.append('20 AI retrieval map missing')
           else:
               a=text(ai)
-              if 'content="noindex' in a.lower(): errors.append('20 AI retrieval map is noindex')
+              if is_staging and 'content="noindex' not in a.lower(): errors.append('20 staging AI retrieval map must be noindex')
+              if not is_staging and 'content="noindex' in a.lower(): errors.append('20 production AI retrieval map is noindex')
               if 'https://ahaneiffel.top/reference/ai-retrieval-map/' not in a: errors.append('20 AI retrieval map canonical missing')
 
           if errors:
