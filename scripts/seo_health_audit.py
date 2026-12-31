@@ -47,7 +47,7 @@ for p in htmls:
     m=re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']',s,re.I)
     if m and not is_noindex and not is_alias and not is_404:
         metas[m.group(1).strip()].append(rel)
-    elif not m and not is_noindex and not is_404:
+    elif not m and not is_noindex and not is_alias and not is_404:
         issues.append(f"NO_META_DESCRIPTION {rel}")
 
     m=re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)["\']',s,re.I)
