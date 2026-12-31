@@ -100,6 +100,7 @@ jobs:
               "AGENTS.md",
               ".agent/PLANS.md",
               "robots.txt",
+              "data/market-prices.json",
           }
           hits = []
           for path in Path(".").rglob("*"):
